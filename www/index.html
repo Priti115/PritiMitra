@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PritiMitra</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    crossorigin="anonymous">
+
+  <!--Jquery  -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+  <!-- Particle js -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script>
+  <script src='https://ajax.googleapis.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min.js'></script>
+
+  <!-- Texllate -->
+  <link rel="stylesheet" href="assets/vendore/textillate/animate.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Heading -->
+  <h2 class="text-center name">Welcome to PritiMitra</h2>
+
+  <!-- Animated glowing blob -->
+  <section id="Ovel" class="mb-4">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="d-flex justify-content-center align-items-center" style="height: 90vh;">
+
+          <canvas id="canvasOne" width="900" height="600" style="position: absolute; z-index: 1;"></canvas>
+
+          <div id="PritiMitraHood">
+            <div class="square">
+              <span class="circle"></span>
+              <span class="circle"></span>
+              <span class="circle"></span>
+            </div>
+          </div>
+
+
+        </div>
+
+        <h5 class="text-light text text-center mt- 0.25">Have a question? I’d love to answer it.</h5>
+
+      </div>
+      <div class="col-md-1"></div>
+    </div>
+  </section>
+
+  <!--Jquery  -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"></script>
+
+  <script src="main.js"></script>
+
+  <script src="scripts.js"></script>
+
+    <!-- Siri wave -->
+    <script src="https://unpkg.com/siriwave/dist/siriwave.umd.min.js"></script>
+
+
+  <!-- Texllate JS -->
+  <script src="assets/vendore/textillate/jquery.fittext.js"></script>
+  <script src="assets/vendore/textillate/jquery.lettering.js"></script>
+  <script src="http://jschr.github.io/textillate/jquery.textillate.js"></script>
+
+
+  <!-- Particle Animation -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+
+        // Random properties
+        const size = Math.random() * 5 + 2;
+        const posX = Math.random() * 100;
+        const delay = Math.random() * 15;
+        const duration = Math.random() * 10 + 15;
+
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}vw`;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+
+        // Use theme colors
+        const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)'];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+
+        particlesContainer.appendChild(particle);
+      }
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,142 @@
+:root {
+  --primary:   #00ffdd;   /* bright aqua (main highlight) */
+  --secondary: #00ff9d;   /* neon sky blue (accent glow) */
+  --accent:    #24d5b5;   /* medium blue (particle core) */
+  --dark:      #000417;   /* deep midnight blue (background) */
+  --light:     #f0ffff;   /* soft cyan-white (tiny bright sparks) */
+
+  /* optional extra shades for variation */
+  --accent2:   #0077ff;   /* deeper electric blue */
+  --accent3:   #33ffd9;   /* aqua-green pop */
+}
+
+*{
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: linear-gradient(135deg, var(--dark) 0%, #000000 100%);
+  color: var(--light);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 40px;
+  margin-top: 5px;
+  background: linear-gradient(45deg, var(--secondary), var(--primary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 5px 15px rgba(0, 128, 255, 0.92);
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#PritiMitraHood {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -140px;
+}
+
+#canvasOne {
+  display: block;
+  margin: auto;
+  background: transparent;
+  margin-top: -140px;
+}
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: float-particle linear infinite;
+}
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.square {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.square span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+  transition: 0.5s;
+  background-image: radial-gradient(#000 50%, var(--primary) 40%);
+  box-shadow: 0 0 50px var(--primary), inset 0 0 50px var(--primary);
+}
+
+.square span:nth-child(1) {
+  animation: animate1 6s linear infinite;
+}
+.square span:nth-child(2) {
+  animation: animate2 4s linear infinite;
+}
+.square span:nth-child(3) {
+  animation: animate3 8s linear infinite;
+}
+
+@keyframes animate1 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes animate2 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes animate3 {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+
